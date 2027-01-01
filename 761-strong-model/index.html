@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>761# 强盛王国判定模型与 1 月窗口预测</title>
+<style>
+:root{--bg:#0f1220;--card:#171b2e;--line:#262b45;--txt:#e8ebf7;--dim:#98a0c0;--acc:#7c6cff;--gold:#f5b942;--green:#35d07f;--red:#ff5d73;--cyan:#3ec6e0}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#0c0f1c,#101426 40%,#0c0f1c);color:var(--txt);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 20px 70px}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:.3px}
+.sub{color:var(--dim);font-size:13.5px;margin-bottom:26px}
+h2{font-size:19px;margin:36px 0 12px;padding-left:12px;border-left:4px solid var(--acc)}
+h3{font-size:15.5px;margin:20px 0 8px;color:#cfd4f5}
+p{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .k{color:var(--dim);font-size:12.5px}
+.kpi .v{font-size:23px;font-weight:700;margin-top:4px}
+.kpi .s{color:var(--dim);font-size:12px;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--dim);font-weight:600;font-size:12.5px}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+tr.me td{background:rgba(124,108,255,.14)}
+tr.me td:nth-child(2){color:#fff;font-weight:700}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px}
+.tag.lead{background:rgba(53,208,127,.16);color:var(--green);border:1px solid rgba(53,208,127,.4)}
+.tag.ord{background:rgba(152,160,192,.12);color:var(--dim);border:1px solid rgba(152,160,192,.25)}
+.tag.cut{background:rgba(245,185,66,.15);color:var(--gold);border:1px solid rgba(245,185,66,.45)}
+.bar-row{display:grid;grid-template-columns:120px 1fr 76px;align-items:center;gap:10px;margin:5px 0;font-size:13px}
+.bar-row.me .bl{color:#fff;font-weight:700}
+.bt{background:rgba(255,255,255,.05);border-radius:6px;height:18px;overflow:hidden}
+.bf{display:block;height:100%;border-radius:6px}
+.bf.lead{background:linear-gradient(90deg,#35d07f,#2aa8ff)}
+.bf.ord{background:linear-gradient(90deg,#5a6187,#7c6cff)}
+.bv{text-align:right;color:#cfd4f5;font-variant-numeric:tabular-nums}
+.legend{color:var(--dim);font-size:12.5px;margin-top:8px}
+ul{margin:8px 0 8px 18px;padding:0}
+li{margin:5px 0}
+.big{font-size:17px;font-weight:700;color:#fff}
+.hl{color:var(--gold)}
+.ok{color:var(--green)}
+.bad{color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+.foot{color:var(--dim);font-size:12.5px;margin-top:30px;line-height:1.8}
+code{background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>761# 强盛王国判定模型与 1 月窗口预测</h1>
+
+<div class="sub">数据快照 2027-01-01 20:15 复核（逐人榜抓取 08:16 北京时间 / 00:16 UTC，今日盘面未再变动）· 1 月 3 日 08:00（北京）窗口锁定 · Group 3（759–927，169 州，6 个强盛席位）</div>
+
+<h2>0 · 结论</h2>
+<div class="kpis">
+  <div class="kpi"><div class="k">推断出的官方判据</div><div class="v">前 20 名均值</div><div class="s">组内按 top-20 移民分均值排序，取前 K 名</div></div>
+  <div class="kpi"><div class="k">1 月 G3 席位</div><div class="v">6 席</div><div class="s">K = min(6, ⌈5%×169⌉) = 6</div></div>
+  <div class="kpi"><div class="k">761 当前位次</div><div class="v hl">第 6 / 169</div><div class="s">3,164,346 · 高于切分线 0.91%</div></div>
+  <div class="kpi"><div class="k">预测强盛概率</div><div class="v ok">≈ 80%</div><div class="s">区间 65%–100%（取决于增速惯性假设）</div></div>
+</div>
+<div class="card">
+<p class="big">761 目前仍在强盛区（第 6），但只领先第 7 名 766 约 1.83%，且近 5 日 top-20 增速只有对手的一半——到 1 月 3 日锁定前是“半步领先”，不是锁定。</p>
+<p>按今日（1/1 08:16）逐人榜：761 的前 20 名移民分均值为 <b>3,164,346</b>，在 759–927 的 169 个州里排<b>第 6</b>；第 5 名 837 为 3,189,866（761 落后 0.80%）；第 7 名 766 为 3,107,486（761 领先 <b>1.83%</b>，即 56,860）；MightPulse 切分线 3,135,787，761 在线上方 <b>+0.91%</b>。</p>
+<p>关键时间：窗口 <b>1 月 3 日 08:00（北京时间）</b>开启并锁定名单，距今日盘面（08:16 抓取）约 <b>1.98 天</b>。若按 5 日速度差原样延续（766 +1.02%/日 vs 761 +0.21%/日），766 需 <b>2.23 天</b>才反超——到锁定那一刻 761 只领先约 <b>0.2%</b>（约 6,447 分），几乎贴线。</p>
+<p>今天的新变化：<b>追兵在减速</b>——766 今日 top100 只涨 +0.76%（昨日 +1.17%），761 今日 +0.39%，速度差从 0.82%/日 收窄到 0.37%/日。若按今日节奏外推，锁定前 761 能守住约 <b>1.1%</b> 的优势。</p>
+</div>
+
+<h2>1 · 今日盘面（2027-01-01）</h2>
+<div class="card">
+<ul>
+<li><b>复核结果</b>：20:15 重新抓取全量 2,712 州，与 08:16 的移民分<b>逐州完全一致（0 涨 0 跌）</b>；今日唯一一次刷新发生在北京时间 08:16（UTC 00:16）。MightPulse 预测页 boards_at = 08:22，用的是同一批数据，没有更晚的值。</li>
+<li><b>761 今日</b>：top-20 均值 <b>+12,395（+0.39%）</b>；top100 总量 197.73M → 198.51M（+0.78M，+0.39%）。20 人里 19 人上涨、1 人持平。</li>
+<li><b>结构（重要）</b>：前 13 名合计只 <b>+10,709</b>（人均 +824，几乎不动），第 14–20 名合计 <b>+237,196</b>（是前 13 名的 22.1 倍）→ 今日增量 <b>96%</b> 来自第 14–20 名。761 的头部（前 13）基本“封顶”，靠腰部追赶在维持增长。</li>
+</ul>
+<h3>761 前 20 名今日变化</h3>
+<table><thead><tr><th>#</th><th>玩家</th><th>移民分</th><th>今日变化</th></tr></thead><tbody>
+<tr><td>1</td><td>非洲小鸡@@@Goose</td><td>4,078,765</td><td>+5,030</td></tr>
+<tr><td>2</td><td>Ellis</td><td>4,035,000</td><td>+335</td></tr>
+<tr><td>3</td><td>深淵行者Abysmᵀᵂ</td><td>4,001,789</td><td>+201</td></tr>
+<tr><td>4</td><td>～墨谦·SH～</td><td>3,931,730</td><td>+609</td></tr>
+<tr><td>5</td><td>Aimo</td><td>3,871,017</td><td>+268</td></tr>
+<tr><td>6</td><td>李師傅</td><td>3,852,136</td><td>+831</td></tr>
+<tr><td>7</td><td>橘色太陽</td><td>3,557,160</td><td>+561</td></tr>
+<tr><td>8</td><td>Carl 卡尔</td><td>3,543,036</td><td>+134</td></tr>
+<tr><td>9</td><td>Kelvin Wong ᴴᴷ</td><td>3,370,398</td><td>+537</td></tr>
+<tr><td>10</td><td>GAIO华英雄</td><td>3,225,104</td><td>+483</td></tr>
+<tr><td>11</td><td>猜火車_761招活躍華人</td><td>3,167,583</td><td>+1,478</td></tr>
+<tr><td>12</td><td>大番薯MilkTea</td><td>2,833,737</td><td>+242</td></tr>
+<tr><td>13</td><td>Noir深淵保姆者二號</td><td>2,811,756</td><td>+0</td></tr>
+<tr><td>14</td><td>Miles 深淵保姆者一號</td><td>2,595,978</td><td>+12,189</td></tr>
+<tr><td>15</td><td>雪寶@@snowbebe</td><td>2,543,833</td><td style="color:var(--green)">+52,837</td></tr>
+<tr><td>16</td><td>Nick今晚打老虎</td><td>2,404,670</td><td style="color:var(--green)">+25,309</td></tr>
+<tr><td>17</td><td>奶の奶龍</td><td>2,388,322</td><td style="color:var(--green)">+39,651</td></tr>
+<tr><td>18</td><td>阿阿阿阿阿生</td><td>2,381,317</td><td style="color:var(--green)">+33,675</td></tr>
+<tr><td>19</td><td>噓寒問暖"</td><td>2,366,153</td><td style="color:var(--green)">+31,728</td></tr>
+<tr><td>20</td><td>AAAA鐵支</td><td>2,327,438</td><td style="color:var(--green)">+41,807</td></tr>
+</tbody></table>
+<p class="legend">绿色 = 单日 +20,000 以上。前 6 名（3.85M–4.08M）单日只涨 200–5,000；第 14–20 名单日涨 12,000–53,000。</p>
+</div>
+<div class="card">
+<h3>对手今日节奏（top100 总量日增速，对比昨日）</h3>
+<table><thead><tr><th>州</th><th>top20 均值</th><th>近5日 top20 日均</th><th>今日 top100</th><th>昨日 top100</th><th>30日活跃</th></tr></thead><tbody>
+<tr class="me"><td><b>761</b></td><td>3.164M</td><td>+0.21%</td><td>+0.39%</td><td>+0.43%</td><td>461</td></tr>
+<tr><td><b>766</b></td><td>3.107M</td><td>+1.02%</td><td>+0.76%</td><td>+1.17%</td><td>587</td></tr>
+<tr><td><b>846</b></td><td>3.103M</td><td>+0.63%</td><td>+0.74%</td><td>+0.77%</td><td>692</td></tr>
+<tr><td><b>777</b></td><td>3.094M</td><td>+0.84%</td><td>+1.07%</td><td>+1.42%</td><td>723</td></tr>
+<tr><td><b>864</b></td><td>3.062M</td><td>+1.00%</td><td>+1.04%</td><td>+1.29%</td><td>465</td></tr>
+<tr><td><b>908</b></td><td>3.196M</td><td>+1.02%</td><td>+0.95%</td><td>+1.03%</td><td>596</td></tr>
+<tr><td><b>837</b></td><td>3.190M</td><td>+0.99%</td><td>+0.95%</td><td>+1.04%</td><td>560</td></tr>
+<tr><td><b>924</b></td><td>3.792M</td><td>+1.04%</td><td>+0.93%</td><td>+1.20%</td><td>956</td></tr>
+<tr><td><b>900</b></td><td>3.575M</td><td>+0.82%</td><td>+0.74%</td><td>+0.86%</td><td>884</td></tr>
+<tr><td><b>855</b></td><td>3.552M</td><td>+0.20%</td><td>+0.45%</td><td>+0.40%</td><td>1756</td></tr>
+<tr><td><b>850</b></td><td>2.944M</td><td>+0.17%</td><td>+0.30%</td><td>+0.39%</td><td>688</td></tr>
+</tbody></table>
+<p class="legend">追兵整体从 ~1.1–1.2%/日 降到 ~0.9%/日，766 从 +1.17% 降到 +0.76%；761 稳定在 +0.4% 左右。</p>
+<p>官方评级（MightPulse）：924 / 900 / 855 标“稳”（rating 2）；<b>908、837、761、766、846、777、864 共 7 州标 “Too close to call”</b>（临界带 2.93M–3.26M）；850、829 偏弱。该站历史回测：“稳”样本 93% 最终强盛，“临界”样本 34%——但那是整条带的平均，761 在带上沿。</p>
+</div>
+
+<h2>2 · 标签：截图里的 6 个强盛王国</h2>
+<div class="card">
+<p>你框选的 11 月 8 日 G3（588–927，340 州）前 20 行里，6 个强盛州是 <b>924、685、855、710、671、846</b>。这与官方历史记录（kingshot.net transfer-history，2026-11-08 窗口 G3）完全一致：<code>leading = [671, 685, 710, 846, 855, 924]</code>。</p>
+<p>另外，IN/OUT 列也能反推身份：强盛州转入上限 30（20 邀请 + 10 自由），普通州 55 + 3 特殊 = 58。截图里 924/685/855/710/671 的 ↓ 都是 30、846 是 29（强盛）；752/745 是 ↓56（普通）。</p>
+</div>
+
+<h2>3 · 逐项检验 jeablist 属性：哪些不是判据</h2>
+<div class="card">
+<table>
+<thead><tr><th>属性</th><th>强盛样本</th><th>非强盛反例</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td>TRANSFER Top100</td><td>846 183.0M（#8）</td><td>752 189.8M（#6）</td><td class="bad">不成立：总量更高的 752 不是，总量更低的 846 是</td></tr>
+<tr><td>MYSTIC Top10</td><td>924 34.3K（#52）、846 32.1K（#126）</td><td>900 33.6K（#72）、719 33.1K（#92）</td><td class="bad">不成立</td></tr>
+<tr><td>MMR</td><td>710 3,483、924 4,142</td><td>752 3,816、745 3,733</td><td class="bad">不成立（强盛里也有低 MMR）</td></tr>
+<tr><td>PREP RATING</td><td>710 B+、924 A+</td><td>900 A-、752 B</td><td class="bad">不成立</td></tr>
+<tr><td>HEALTH</td><td>924 D、855 D、846 D</td><td>837 现为 F 仍在第 5</td><td class="bad">不单调，不是判据</td></tr>
+<tr><td>POWER CAP</td><td>520M</td><td>520M（全组相同）</td><td class="bad">无区分度</td></tr>
+<tr><td>IN / OUT</td><td>↓30（满 30）</td><td>↓56~58（普通容量）</td><td>是结果（容量 30 vs 58），不是原因</td></tr>
+</tbody>
+</table>
+<p class="legend">唯一能解释“752 出局、846 入选”的是头部集中度：846 的头部更厚、尾部更薄。也就是说，判据不是前 100 名总量，而是前 20 名均值。</p>
+</div>
+
+<h2>4 · 推断出的官方规则</h2>
+<div class="card">
+<h3>① 排序指标：前 20 名移民分均值</h3>
+<ul>
+<li><b>证据 A（你的截图）</b>：11 月 752 的 Top100 排第 6 却不是强盛，846 排第 8 却是强盛 → Top100 总量口径被排除，必须是“头部集中度”类指标。</li>
+<li><b>证据 B（MightPulse 官方说明）</b>：Transfer Predictions 页写明 “In every group, the strongest 5% become Leading, 6 at most. Strength is the average of the top 20 players (Migrant Score), read every night.” 该模型最近两次窗口回测：标为 Likely Leading 的 93% 真的成为强盛。</li>
+<li><b>证据 C（自算核对）</b>：我们用 1 月 1 日逐州逐人榜自己算 top-20 均值，与 MightPulse 的 169 州分数全部一致（最大误差 0.5，仅取整）。</li>
+</ul>
+<h3>② 席位公式</h3>
+<ul>
+<li>2026-09 起：<code>K = min(6, ⌈5% × 组内州数⌉)</code>。用 kingshot.net 的 9 月、11 月两个窗口共 20 个分组核对，<b>20/20 全中</b>（含 95 州→5 席、57 州→3 席、115 州→6 席）。</li>
+<li>2025-09 ~ 2026-07 旧规则：<code>K = min(8, ⌈10% × 州数⌉)</code>，43 组中 41 组吻合（仅 2025-09 首届 G3=10、2026-01 G3=9 两个异常）。</li>
+<li>1 月窗口 G3（759–927，169 州）：⌈5%×169⌉ = 9，封顶 <b>6 席</b>。</li>
+</ul>
+<h3>③ 时间</h3>
+<p>移民分每晚刷新（UTC 00:00 左右，北京时间 08:00–08:20）；窗口 1/3 00:00 UTC（北京 08:00）开启时按最新一晚的数值锁定。从今日盘面（1/1 00:16 UTC）到锁定还有 <b>1.98 天</b>，中间还有 1/2、1/3 两次刷新。</p>
+</div>
+
+<h2>5 · 套到 1 月窗口：G3（759–927，169 州，6 席）</h2>
+<div class="card">
+<div class="bars">
+<div class="bar-row"><span class="bl">#1 · 924</span><span class="bt"><span class="bf lead" style="width:100.0%"></span></span><span class="bv">3.792M</span></div>
+<div class="bar-row"><span class="bl">#2 · 900</span><span class="bt"><span class="bf lead" style="width:94.3%"></span></span><span class="bv">3.575M</span></div>
+<div class="bar-row"><span class="bl">#3 · 855</span><span class="bt"><span class="bf lead" style="width:93.7%"></span></span><span class="bv">3.552M</span></div>
+<div class="bar-row"><span class="bl">#4 · 908</span><span class="bt"><span class="bf lead" style="width:84.3%"></span></span><span class="bv">3.196M</span></div>
+<div class="bar-row"><span class="bl">#5 · 837</span><span class="bt"><span class="bf lead" style="width:84.1%"></span></span><span class="bv">3.190M</span></div>
+<div class="bar-row me"><span class="bl">#6 · 761 ★</span><span class="bt"><span class="bf lead" style="width:83.4%"></span></span><span class="bv">3.164M</span></div>
+<div class="bar-row"><span class="bl">#7 · 766</span><span class="bt"><span class="bf ord" style="width:82.0%"></span></span><span class="bv">3.107M</span></div>
+<div class="bar-row"><span class="bl">#8 · 846</span><span class="bt"><span class="bf ord" style="width:81.8%"></span></span><span class="bv">3.103M</span></div>
+<div class="bar-row"><span class="bl">#9 · 777</span><span class="bt"><span class="bf ord" style="width:81.6%"></span></span><span class="bv">3.094M</span></div>
+<div class="bar-row"><span class="bl">#10 · 864</span><span class="bt"><span class="bf ord" style="width:80.8%"></span></span><span class="bv">3.062M</span></div>
+<div class="bar-row"><span class="bl">#11 · 850</span><span class="bt"><span class="bf ord" style="width:77.6%"></span></span><span class="bv">2.944M</span></div>
+<div class="bar-row"><span class="bl">#12 · 829</span><span class="bt"><span class="bf ord" style="width:76.6%"></span></span><span class="bv">2.906M</span></div>
+</div>
+<div class="legend">蓝绿 = 当前前 6（强盛），紫 = 普通；★ 为 761。切分线在第 6 与第 7 之间（3,135,787）。</div>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>#</th><th>州</th><th>top20 均值</th><th>top100 总量</th><th>top10 均值</th><th>近5日 top20 日均</th><th>近26h top100 日均</th><th>健康</th><th>30日活跃</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>924</b></td><td>3.792M</td><td>268.00M</td><td>4.098M</td><td>+1.04%</td><td>+0.86%</td><td>D</td><td>956</td><td><span class="tag lead">强盛</span></td></tr>
+<tr><td>2</td><td><b>900</b></td><td>3.575M</td><td>233.72M</td><td>4.058M</td><td>+0.82%</td><td>+0.68%</td><td>D</td><td>884</td><td><span class="tag lead">强盛</span></td></tr>
+<tr><td>3</td><td><b>855</b></td><td>3.552M</td><td>230.19M</td><td>3.930M</td><td>+0.20%</td><td>+0.42%</td><td>D</td><td>1756</td><td><span class="tag lead">强盛</span></td></tr>
+<tr><td>4</td><td><b>908</b></td><td>3.196M</td><td>206.90M</td><td>3.565M</td><td>+1.02%</td><td>+0.88%</td><td>D</td><td>596</td><td><span class="tag lead">强盛</span></td></tr>
+<tr><td>5</td><td><b>837</b></td><td>3.190M</td><td>208.94M</td><td>3.766M</td><td>+0.99%</td><td>+0.88%</td><td>F</td><td>560</td><td><span class="tag lead">强盛</span></td></tr>
+<tr class="me"><td>6</td><td><b>761</b> ★</td><td>3.164M</td><td>198.51M</td><td>3.747M</td><td>+0.21%</td><td>+0.36%</td><td>F</td><td>461</td><td><span class="tag lead">强盛</span></td></tr>
+<tr><td>7</td><td><b>766</b></td><td>3.107M</td><td>196.53M</td><td>3.557M</td><td>+1.02%</td><td>+0.71%</td><td>D</td><td>587</td><td><span class="tag cut">切分线</span></td></tr>
+<tr><td>8</td><td><b>846</b></td><td>3.103M</td><td>202.45M</td><td>3.419M</td><td>+0.63%</td><td>+0.69%</td><td>D</td><td>692</td><td><span class="tag ord">普通</span></td></tr>
+<tr><td>9</td><td><b>777</b></td><td>3.094M</td><td>196.99M</td><td>3.464M</td><td>+0.84%</td><td>+0.99%</td><td>D</td><td>723</td><td><span class="tag ord">普通</span></td></tr>
+<tr><td>10</td><td><b>864</b></td><td>3.062M</td><td>195.90M</td><td>3.372M</td><td>+1.00%</td><td>+0.96%</td><td>F</td><td>465</td><td><span class="tag ord">普通</span></td></tr>
+<tr><td>11</td><td><b>850</b></td><td>2.944M</td><td>203.53M</td><td>3.186M</td><td>+0.17%</td><td>+0.28%</td><td>D</td><td>688</td><td><span class="tag ord">普通</span></td></tr>
+<tr><td>12</td><td><b>829</b></td><td>2.906M</td><td>186.22M</td><td>3.245M</td><td>—</td><td>+0.85%</td><td>F</td><td>556</td><td><span class="tag ord">普通</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="card">
+<h3>761 的关键距离（top-20 均值口径）</h3>
+<ul>
+<li>距第 5 名 837：<b class="bad">−0.80%</b>（−25,520）；距第 4 名 908：−1.00% → 向上短期难超，位置基本锁在第 6 附近。</li>
+<li>领先第 7 名 766：<b class="ok">+1.83%</b>（+56,860）；领先第 8 名 846：+1.96%；领先第 9 名 777：+2.29%。</li>
+<li>不同口径下的位次：top5 均值 <b>第 5</b>、top10 均值 <b>第 5</b>、top20 均值 <b>第 6</b>、top50 均值 第 9、top100 总量 <b>第 8</b>。→ 只有“前 20 名以内”的口径 761 才在强盛区；若按 top100 总量，761 排第 8，不在前 6。</li>
+<li>分组红利：11 月 G3 是 588–927（340 州），761 按 top-20 均值只能排第 11；1 月 G3 缩到 759–927（169 州），685/710/671/640/752 都划到 G2，761 因此升到第 6。</li>
+</ul>
+</div>
+
+<h2>6 · 强盛概率</h2>
+<div class="card">
+<p>方法：取当前前 10 名，用各自近 5 天 top-20 日均增速（向组中位 <b>0.82%/日</b> 收缩，权重 w）外推 <b>1.98 天</b>（1/1 00:16 UTC 逐人榜 → 1/3 00:00 UTC 锁定），叠加 0.25%/日 的横截面波动，做 8 万次蒙特卡洛，统计 761 留在前 6 的比例。</p>
+<div class="two">
+<div>
+<h3>增长惯性权重 w（dt=1.98 天）</h3>
+<table><thead><tr><th>w（0=不延续，1=完全延续）</th><th>P(761 强盛)</th></tr></thead><tbody>
+<tr><td>0.00</td><td>100.0%</td></tr>
+<tr><td>0.30</td><td>99.6%</td></tr>
+<tr><td>0.50</td><td>97.7%</td></tr>
+<tr><td>0.70</td><td>91.2%</td></tr>
+<tr><td>0.85</td><td>80.5%</td></tr>
+<tr><td>1.00</td><td>64.6%</td></tr>
+</tbody></table>
+<p class="legend">w=0.85 为中枢：<b>80.3%</b>（留在第 6 约 80%，掉到第 7 约 19%，掉到第 8 及以后约 1%）。</p>
+</div>
+<div>
+<h3>时间敏感度（w=0.85）</h3>
+<table><thead><tr><th>距锁定剩余</th><th>P(761 强盛)</th></tr></thead><tbody>
+<tr><td>1.00 天</td><td>99.9%</td></tr>
+<tr><td>1.40 天</td><td>97.7%</td></tr>
+<tr><td>1.70 天</td><td>91.5%</td></tr>
+<tr><td>1.98 天</td><td>80.4%</td></tr>
+<tr><td>2.20 天</td><td>69.9%</td></tr>
+</tbody></table>
+<p class="legend">若判定用的是 1/2 晚的数值（dt≈1 天），概率接近 100%；若用锁定那一刻的最新值（dt≈1.98 天），约 80%。</p>
+</div>
+</div>
+<h3>临界点：谁需要多快才翻盘</h3>
+<ul>
+<li>766 要在 1.98 天内追平 1.83%，需要每天比 761 多涨 <b>0.92%</b>。若 761 保持近 5 日的 +0.21%/日，766 需要 <b>+1.13%/日</b>——它近 5 日是 +1.02%/日，今日 top100 只有 +0.76%。<b>差一点，但很接近。</b></li>
+<li>反过来，若 766 保持 +1.02%/日，761 只需 <b>+0.10%/日</b> 就能守住——761 近 5 日 +0.21%/日，今日 +0.39%。<b>这个门槛很低。</b></li>
+<li>确定性推演：按 5 日速度 → 锁定日 761 3.177M vs 766 3.171M（761 领先 0.20%）；按今日速度 → 761 3.189M vs 766 3.154M（761 领先 1.10%）。</li>
+<li>846（−1.96%）需 +1.19%/日 左右才追得上；777（−2.29%）更远。属于低概率尾部。</li>
+</ul>
+<p>外部对照：MightPulse 把 761 标为 “Too close to call”（临界带为第 4–10 名共 7 个州），其回测显示临界带样本最终强盛率 34%——那是整条带的平均（含线下方）。761 在带上沿（第 6），模型概率明显高于该均值。</p>
+<p>若官方其实按 top100 总量（已被证据否定），761 第 8，概率 ≈ 0%。</p>
+</div>
+
+<h2>7 · 建议</h2>
+<div class="card">
+<ul>
+<li><b>1 月 2 日早（北京时间 08:30 后）复核一次</b>：这是锁定前唯一一次可用的新盘面。只看 761 vs 766 的 top-20 均值——761 现 3.164M，766 现 3.107M。若 1/2 盘面 761 仍高于 766，基本锁定强盛；若被反超，掉到第 7，失去强盛。</li>
+<li>短期最有效的动作是让前 20 名（尤其第 14–20 名）继续保持今天的增速：今天这 7 个人贡献了 96% 的增量；而前 13 名几乎不动，是 761 增速只有对手一半的主因。</li>
+<li>次要关注 846（+0.63%/日）与 777（+0.85%/日），两者距 761 约 2%，两天内反超需要约 1%/日的相对速度，概率低但非零。</li>
+<li>若确认强盛：1 月窗口 G3 的强盛州转入上限 270M（Leading cap），名额 30（20 邀请 + 10 自由），不能发特殊邀请；普通州上限 585M、名额 55+3。</li>
+</ul>
+</div>
+
+<h2>8 · 方法与数据来源</h2>
+<div class="card">
+<ul>
+<li>逐州逐人榜：MightPulse API <code>/v1/kingdoms/{kid}/ranks</code>（type 19 Migrant Score，前 100 人），2027-01-01 00:16 UTC 抓取，覆盖 588–927 共 340 个州；761 前 100 合计 198,508,539 与接口 migrant_score 一致。</li>
+<li>复核：2027-01-01 20:15（北京）重新抓取全量 2,712 州，与 08:16 数据逐州一致（0 涨 0 跌）。</li>
+<li>对照：MightPulse <code>/api/transfer-predictions</code>（2027-01-03 窗口，percent=5，max=6，G3 places=6，line=3,135,787，boards_at 2027-01-01 00:22 UTC）。</li>
+<li>历史强盛名单：kingshot.net <code>/transfer-history</code> 内嵌的 10 个窗口归档（2025-09 至 2027-01），9 个历史窗口共 63 个分组。</li>
+<li>标签来源：用户提供的 2026-11-08 窗口 G3 截图（前 20 行）。</li>
+<li>口径：topN 均值 = 前 N 名 Migrant Score 之和 ÷ N；Migrant Score 为每州移民分榜前 100 名玩家分数之和。</li>
+</ul>
+</div>
+
+<div class="foot">由 WorkBuddy 生成 · 2027-01-01 · 数据随每晚刷新变动，开窗前请复核。</div>
+</div>
+</body>
+</html>
