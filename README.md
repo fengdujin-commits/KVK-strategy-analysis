@@ -33,7 +33,7 @@ KINGSHOT · KVK 王城战战术手册（中 / 英 / 韩 三语可切换）。
 
 - [761# · 588–1086 区间移民分现状（中 / EN / 한，2026-12-28）](https://fengdujin-commits.github.io/KVK-strategy-analysis/761-migrant-score/) — 499 个王国移民分统计、761 排名与对手分析，页面顶部可切换语言。
 
-- [761# · 1 月强盛王国（Leading）判定模型与预测（2027-01-01）](https://fengdujin-commits.github.io/KVK-strategy-analysis/761-strong-model/) — 推断官方判据为「组内前 20 名移民分均值、取前 6 席」，761 目前第 6/169，强盛概率约 80%。
+- [761# · 1 月强盛王国（Leading）判定模型与预测（2027-01-02 更新）](https://fengdujin-commits.github.io/KVK-strategy-analysis/761-strong-model/) — 判据「组内前 20 名移民分均值、取前 6 席」，761 第 6/169（3,172,429），但领先 777 仅 0.66%，强盛概率约 14%（区间 2%–42%）。
 
 ## 许可
 
